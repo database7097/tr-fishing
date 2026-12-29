@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: trback
+
+  # 프로젝트 루트의 .env(gitignore 대상)에서 비밀값을 읽어온다. 없으면 OS 환경변수를 사용.
+  config:
+    import: optional:file:.env[.properties]
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/tr?createDatabaseIfNotExist=true&serverTimezone=Asia/Seoul&characterEncoding=UTF-8
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+    show-sql: true
+
+jwt:
+  # Base64 인코딩된 256bit 이상 키
+  secret: ${JWT_SECRET}
+  access-token-validity-seconds: 3600
